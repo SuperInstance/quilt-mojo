@@ -15,10 +15,27 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![version](https://img.shields.io/badge/version-0.1.0-orange.svg)](./mojo.toml)
 [![mojo](https://img.shields.io/badge/language-Mojo-orange.svg)](https://www.modular.com/mojo)
 [![simd](https://img.shields.io/badge/SIMD-native-blueviolet.svg)](#)
 [![mlir](https://img.shields.io/badge/MLIR-compiled-red.svg)](#)
+
+> **What runs today** is smaller than the essay below: see [What is in the repository](#-what-is-in-the-repository). The typed cells, speed figures and SIMD claims in the essay are design ideas and have not been built or measured.
+
+---
+
+## ✦ What is in the repository
+
+- `quilt_vibe.mojo`: a small cell fabric (16 int16 dials and a neighbor list per cell) with `bind`, `link`, `effect`, `tick` and an FNV-1a 64 state hash. [docs/USERMANUAL.md](docs/USERMANUAL.md) records it running under Mojo 1.2.0.dev2026100105.
+- `reference_vibe.py`: the same serialization and hash in Python. It needs nothing but Python:
+
+```bash
+git clone https://github.com/SuperInstance/quilt-mojo
+cd quilt-mojo
+python3 reference_vibe.py   # hash = 0xe435d91d6d92a1d8, PASS
+```
+
+- One known difference: the Mojo side hashes cells in insertion order, the Python side sorts them by id, so a multi-cell fabric built out of order hashes differently.
+- `examples/run_demo.py` compares the two sides case by case. It has the author's local Mojo toolchain paths written into it, so edit `LAB` and `PIXI` before running it elsewhere.
 
 ---
 
